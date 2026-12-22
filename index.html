@@ -56,8 +56,10 @@
   <!-- 5. Record one pupil -->
   <section id="s-record" class="screen">
     <header class="bar"><button class="back" data-go="roster">Back</button><h2 id="recName">Pupil</h2></header>
+    <div class="notice good" id="recSaved" hidden></div>
     <div class="recwrap">
       <div class="timer" id="recTimer">60</div>
+      <div class="tlabel">seconds left</div>
       <button class="mic" id="btnMic">Tap to record</button>
       <p class="hint" id="recHint">The pupil reads the text below. Tap stop when they finish.</p>
       <div class="live" id="recLive"></div>
@@ -68,7 +70,7 @@
       <input id="inManual" class="inp" inputmode="decimal" placeholder="For example: 7.5">
       <button class="btn primary" id="btnSaveManual">Save mark</button>
     </div>
-    <details class="textbox"><summary>The text</summary><div class="readtext" id="recText"></div></details>
+    <details class="textbox" open><summary>The text</summary><div class="readtext" id="recText"></div></details>
   </section>
 
   <!-- 6. Result for one pupil -->
@@ -80,16 +82,15 @@
       <div class="markof">out of 10</div>
     </div>
     <div class="stats" id="resStats"></div>
-    <h3 class="sub">Words missed</h3>
-    <div class="readtext" id="resText"></div>
-    <p class="added" id="resAdded"></p>
     <button class="btn primary" id="btnAccept">Accept this mark</button>
     <button class="btn" id="btnTypeMark">Type my own mark</button>
     <div id="markEdit" hidden>
       <input id="inMark" class="inp" inputmode="decimal" placeholder="Mark out of 10">
       <button class="btn primary" id="btnSaveMark">Save mark</button>
     </div>
-    <button class="btn" id="btnNextFromResult">Next pupil</button>
+    <h3 class="sub">The text - missed words in red</h3>
+    <div class="readtext" id="resText"></div>
+    <p class="added" id="resAdded"></p>
     <button class="btn ghost" id="btnRecordAgain">Record again</button>
   </section>
 

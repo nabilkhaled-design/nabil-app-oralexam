@@ -89,7 +89,7 @@
     var n = parsePupils($('inPupils').value).length;
     $('pupilCount').textContent = n + (n === 1 ? ' pupil' : ' pupils');
     var w = wordCount($('inText').value);
-    $('textInfo').textContent = w + (w === 1 ? ' word' : ' words') + (w ? ' - about ' + Math.round(w / 2.6) + ' seconds at a normal reading speed' : '');
+    $('textInfo').textContent = w + (w === 1 ? ' word' : ' words') + (w ? ' - about ' + Math.round(w / 2) + ' seconds at a normal reading speed' : '');
   }
   $('inPupils').addEventListener('input', updateCounts);
   $('inText').addEventListener('input', updateCounts);
@@ -166,7 +166,7 @@
   $('btnResults').addEventListener('click', function () { go('results'); });
 
   /* ---------- record ---------- */
-  var rec = null, pending = null, activePupil = null;
+  var rec = null, pending = null, activePupil = null, lastSaved = null;
 
   function openRecord(pupilId) {
     var c = cur(); if (!c) return;
@@ -180,6 +180,9 @@
     $('recTimer').classList.remove('low');
     $('recLive').textContent = '';
     $('recNotice').hidden = true;
+    var saved = $('recSaved');
+    if (lastSaved) { saved.textContent = 'Last saved: ' + lastSaved.name + ' - ' + lastSaved.mark + ' out of 10'; saved.hidden = false; }
+    else saved.hidden = true;
     $('manualBox').hidden = true;
     $('inManual').value = '';
     var mic = $('btnMic');
@@ -292,6 +295,7 @@
     var m = parseMark(value);
     if (m === null) { $('inManual').focus(); $('recHint').textContent = 'Write a mark from 0 to 10.'; return; }
     c.results[activePupil.id] = { mark: m, auto: null, edited: true, manual: true, at: new Date().toISOString() };
+    lastSaved = { name: activePupil.name, mark: fmt(m) };
     save();
     afterSave();
   }
@@ -325,7 +329,7 @@
     rec.demoIv = iv;
     rec.timer = setInterval(tick, 250);
     // Pretend the reading took a realistic time so the pace is sensible.
-    rec.demoSeconds = Math.max(20, Math.round(words.length / 2.6));
+    rec.demoSeconds = Math.max(18, Math.round(words.length / 2));
   }
 
   /* ---------- result ---------- */
@@ -359,7 +363,7 @@
       if (!r.refMatched[i]) s.className = 'miss';
       $('resText').appendChild(s);
     });
-    $('resAdded').textContent = r.extraWords.length ? 'Words the app heard but that are not in the text: ' + r.extraWords.slice(0, 12).join(', ') : '';
+    $('resAdded').textContent = r.extraWords.length ? 'Also heard, but not in the text: ' + r.extraWords.slice(0, 12).join(', ') : '';
     if (!r.spokenWords) {
       $('resNotice').textContent = 'Nothing was recognised. Check the microphone, or type the mark.';
       $('resNotice').hidden = false;
@@ -378,6 +382,7 @@
       refWords: pending.r.refWords, wpm: pending.r.wpm, seconds: pending.seconds,
       transcript: pending.transcript, at: new Date().toISOString()
     };
+    lastSaved = { name: activePupil.name, mark: fmt(pending.r.mark) };
     save();
     afterSave();
   });
@@ -397,16 +402,11 @@
       correct: base.correct, missed: base.missed, added: base.added, refWords: base.refWords,
       wpm: base.wpm, seconds: pending.seconds, transcript: pending.transcript, at: new Date().toISOString()
     };
+    lastSaved = { name: activePupil.name, mark: fmt(m) };
     save();
     afterSave();
   });
   $('btnRecordAgain').addEventListener('click', function () { openRecord(activePupil.id); });
-  $('btnNextFromResult').addEventListener('click', function () {
-    var c = cur();
-    var next = null;
-    for (var i = 0; i < c.pupils.length; i++) if (!c.results[c.pupils[i].id]) { next = c.pupils[i]; break; }
-    if (next) openRecord(next.id); else go('roster');
-  });
 
   function afterSave() {
     var c = cur();

@@ -1,4 +1,4 @@
-const CACHE = 'oralexam-v1';
+const CACHE = 'oralexam-v2';
 const ASSETS = ['./', './index.html', './app.css', './app.js', './scoring.js', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (e) => {
