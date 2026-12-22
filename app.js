@@ -371,9 +371,10 @@
     $('resText').innerHTML = '';
     r.refTokens.forEach(function (w, i) {
       var s = document.createElement('span');
-      s.textContent = w ? w + ' ' : '';
+      s.textContent = w || '';
       if (!r.refMatched[i]) s.className = 'miss';
       $('resText').appendChild(s);
+      $('resText').appendChild(document.createTextNode(' '));
     });
     $('resAdded').textContent = r.extraWords.length ? 'Also heard, but not in the text: ' + r.extraWords.slice(0, 12).join(', ') : '';
     if (!r.spokenWords) {
