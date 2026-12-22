@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oral Exam</title>
+<meta name="theme-color" content="#0b57d0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Oral Exam">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- 1. Home: classes -->
+  <section id="s-home" class="screen active">
+    <header class="bar"><h1>Oral Exam</h1></header>
+    <p class="lead">A pupil reads a short text aloud. The app listens, marks it out of 10, and keeps the class marks for you.</p>
+    <div id="classList"></div>
+    <button class="btn primary" id="btnNewClass">New class</button>
+    <p class="foot">Marks are saved on this phone. Nothing is uploaded.</p>
+  </section>
+
+  <!-- 2. New class: name + pupils -->
+  <section id="s-setup" class="screen">
+    <header class="bar"><button class="back" data-go="home">Back</button><h2 id="setupTitle">New class</h2></header>
+    <label class="lbl" for="inClass">Class name</label>
+    <input id="inClass" class="inp" autocomplete="off" placeholder="For example: 1 Bac SH 1">
+    <label class="lbl" for="inPupils">Pupil names, one per line</label>
+    <textarea id="inPupils" class="inp ta" placeholder="Paste your class list here"></textarea>
+    <p class="hint" id="pupilCount">0 pupils</p>
+    <button class="btn primary" id="btnSetupNext">Next: the text</button>
+  </section>
+
+  <!-- 3. New class: reading text -->
+  <section id="s-text" class="screen">
+    <header class="bar"><button class="back" data-go="setup">Back</button><h2>The reading text</h2></header>
+    <label class="lbl" for="inText">Text the class will read</label>
+    <textarea id="inText" class="inp ta" placeholder="Paste the short text here"></textarea>
+    <p class="hint" id="textInfo">0 words</p>
+    <button class="btn primary" id="btnSaveClass">Save and start</button>
+  </section>
+
+  <!-- 4. Class roster -->
+  <section id="s-roster" class="screen">
+    <header class="bar"><button class="back" data-go="home">Classes</button><h2 id="rosterTitle">Class</h2></header>
+    <p class="progress" id="rosterProgress"></p>
+    <button class="btn primary" id="btnNextPupil">Start with the next pupil</button>
+    <div class="list" id="pupilList"></div>
+    <button class="btn" id="btnResults">Class results</button>
+    <button class="btn ghost" id="btnEditClass">Edit class and text</button>
+  </section>
+
+  <!-- 5. Record one pupil -->
+  <section id="s-record" class="screen">
+    <header class="bar"><button class="back" data-go="roster">Back</button><h2 id="recName">Pupil</h2></header>
+    <div class="recwrap">
+      <div class="timer" id="recTimer">60</div>
+      <button class="mic" id="btnMic">Tap to record</button>
+      <p class="hint" id="recHint">The pupil reads the text below. Tap stop when they finish.</p>
+      <div class="live" id="recLive"></div>
+    </div>
+    <div class="notice amber" id="recNotice" hidden></div>
+    <div id="manualBox" hidden>
+      <label class="lbl" for="inManual">Mark out of 10</label>
+      <input id="inManual" class="inp" inputmode="decimal" placeholder="For example: 7.5">
+      <button class="btn primary" id="btnSaveManual">Save mark</button>
+    </div>
+    <details class="textbox"><summary>The text</summary><div class="readtext" id="recText"></div></details>
+  </section>
+
+  <!-- 6. Result for one pupil -->
+  <section id="s-result" class="screen">
+    <header class="bar"><button class="back" data-go="roster">Back</button><h2 id="resName">Pupil</h2></header>
+    <div class="notice amber" id="resNotice" hidden></div>
+    <div class="markbox">
+      <div class="mark" id="resMark">0</div>
+      <div class="markof">out of 10</div>
+    </div>
+    <div class="stats" id="resStats"></div>
+    <h3 class="sub">Words missed</h3>
+    <div class="readtext" id="resText"></div>
+    <p class="added" id="resAdded"></p>
+    <button class="btn primary" id="btnAccept">Accept this mark</button>
+    <button class="btn" id="btnTypeMark">Type my own mark</button>
+    <div id="markEdit" hidden>
+      <input id="inMark" class="inp" inputmode="decimal" placeholder="Mark out of 10">
+      <button class="btn primary" id="btnSaveMark">Save mark</button>
+    </div>
+    <button class="btn" id="btnNextFromResult">Next pupil</button>
+    <button class="btn ghost" id="btnRecordAgain">Record again</button>
+  </section>
+
+  <!-- 7. Class results + export -->
+  <section id="s-results" class="screen">
+    <header class="bar"><button class="back" data-go="roster">Back</button><h2>Class results</h2></header>
+    <div id="resultsWrap"></div>
+    <p class="avg" id="resultsAvg"></p>
+    <button class="btn primary" id="btnExportCsv">Download marks for Excel</button>
+    <button class="btn" id="btnCopyTsv">Copy table for Excel</button>
+    <p class="hint" id="exportHint"></p>
+  </section>
+
+</div>
+<script src="scoring.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
