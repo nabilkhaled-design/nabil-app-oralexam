@@ -57,8 +57,24 @@
     return Math.max(0, Math.min(10, Math.round(raw * 2) / 2));
   }
 
+  // Reference words in the order they appear, plus the original spelling of each
+  // (kept so the teacher sees the text as written, with punctuation and capitals).
+  function referenceTokens(text) {
+    var ref = [], display = [];
+    String(text || '').trim().split(/\s+/).forEach(function (raw) {
+      if (!raw) return;
+      var parts = normalizeWords(raw);
+      for (var k = 0; k < parts.length; k++) {
+        ref.push(parts[k]);
+        display.push(k === 0 ? raw : '');
+      }
+    });
+    return { ref: ref, display: display };
+  }
+
   function score(reference, transcript, seconds) {
-    var ref = normalizeWords(reference);
+    var rt = referenceTokens(reference);
+    var ref = rt.ref;
     var hyp = normalizeWords(transcript);
     if (!ref.length) return { ok: false, reason: 'no-text' };
     var a = align(ref, hyp);
@@ -79,13 +95,13 @@
       mark: markFrom(correct, ref.length),
       wpm: wpm,
       seconds: secs,
-      refTokens: ref,
+      refTokens: rt.display,
       refMatched: a.refMatched,
       extraWords: hyp.filter(function (w, idx) { return !a.hypMatched[idx]; })
     };
   }
 
-  var api = { normalizeWords: normalizeWords, align: align, score: score, markFrom: markFrom };
+  var api = { normalizeWords: normalizeWords, referenceTokens: referenceTokens, align: align, score: score, markFrom: markFrom };
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.OE = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

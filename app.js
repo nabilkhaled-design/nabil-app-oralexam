@@ -56,6 +56,8 @@
       var marked = countMarked(c);
       var el = document.createElement('div');
       el.className = 'card tap';
+      el.setAttribute('role', 'button');
+      el.tabIndex = 0;
       el.innerHTML = '<h3></h3><p class="meta"></p>';
       el.querySelector('h3').textContent = c.name;
       el.querySelector('.meta').textContent = c.pupils.length + ' pupils - ' + marked + ' marked - text: ' + wordCount(c.text) + ' words';
@@ -147,6 +149,8 @@
       var r = c.results[p.id];
       var row = document.createElement('div');
       row.className = 'row';
+      row.setAttribute('role', 'button');
+      row.tabIndex = 0;
       var nm = document.createElement('div'); nm.className = 'nm' + (isArabic(p.name) ? ' rtl' : ''); nm.textContent = p.name;
       var n = document.createElement('div'); n.className = 'n'; n.textContent = (i + 1) + '.';
       var mk = document.createElement('div'); mk.className = 'mk' + (r ? '' : ' none'); mk.textContent = r ? fmt(r.mark) : 'not yet';
@@ -178,10 +182,16 @@
     $('recText').textContent = c.text;
     $('recTimer').textContent = String(LIMIT);
     $('recTimer').classList.remove('low');
+    var tl0 = document.querySelector('.tlabel'); if (tl0) tl0.style.display = '';
     $('recLive').textContent = '';
     $('recNotice').hidden = true;
     var saved = $('recSaved');
-    if (lastSaved) { saved.textContent = 'Last saved: ' + lastSaved.name + ' - ' + lastSaved.mark + ' out of 10'; saved.hidden = false; }
+    if (lastSaved) {
+      saved.textContent = '';
+      saved.append('Saved ' + lastSaved.mark + ' / 10 - ');
+      var b = document.createElement('bdi'); b.textContent = lastSaved.name; saved.append(b);
+      saved.hidden = false;
+    }
     else saved.hidden = true;
     $('manualBox').hidden = true;
     $('inManual').value = '';
@@ -286,6 +296,8 @@
     $('recNotice').textContent = msg + ' You can type the mark for this pupil instead.';
     $('recNotice').hidden = false;
     $('recHint').textContent = 'Type the mark, then save.';
+    $('recTimer').textContent = '';
+    var tl = document.querySelector('.tlabel'); if (tl) tl.style.display = 'none';
     $('manualBox').hidden = false;
     $('inManual').focus();
   }
@@ -359,7 +371,7 @@
     $('resText').innerHTML = '';
     r.refTokens.forEach(function (w, i) {
       var s = document.createElement('span');
-      s.textContent = w + ' ';
+      s.textContent = w ? w + ' ' : '';
       if (!r.refMatched[i]) s.className = 'miss';
       $('resText').appendChild(s);
     });

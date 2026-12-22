@@ -16,8 +16,8 @@ body{
 .screen.active{display:block}
 .bar{display:flex;align-items:center;gap:10px;padding:16px 0 8px;min-height:56px}
 .bar h1{font-size:22px;margin:0;font-weight:700}
-.bar h2{font-size:19px;margin:0;font-weight:700;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.back{border:0;background:transparent;color:var(--blue);font-size:17px;font-weight:600;padding:10px 12px 10px 0;cursor:pointer}
+.bar h2{font-size:19px;margin:0;font-weight:700;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.back{border:0;background:transparent;color:var(--blue);font-size:17px;font-weight:600;padding:10px 12px 10px 0;cursor:pointer;flex:0 0 auto}
 .lead{color:var(--muted);margin:4px 0 18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:0 0 14px}
 .card h3{margin:0 0 4px;font-size:18px}
